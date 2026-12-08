@@ -65,11 +65,11 @@ public class Main implements CommandLineRunner {
                 }
                 case "3" -> {
                     IO.println("\n3. Sök person");
-                    int personId = Integer.parseInt(IO.readln("Ange ID för på personen du vill söka efter: "));
-                    Optional<Person> result = personRepository.findById(personId);
+                    int personId = Integer.parseInt(IO.readln("Ange ID för personen du vill söka efter: "));
+                    Optional<Person> foundPerson = personRepository.findById(personId);
 
-                    if (result.isPresent()) {
-                        Person person = result.get();
+                    if (foundPerson.isPresent()) {
+                        Person person = foundPerson.get();
                         IO.println(person.toString());
                         if (!person.getTaskList().isEmpty())
                             for (Task task : person.getTaskList()) {
@@ -85,9 +85,9 @@ public class Main implements CommandLineRunner {
                 case "4" -> {
                     IO.println("\n4. Radera person:");
                     int personId = Integer.parseInt(IO.readln("Ange ID för personen du vill ta bort: "));
-                    Optional<Person> result = personRepository.findById(personId);
+                    Optional<Person> foundPerson = personRepository.findById(personId);
 
-                    if (result.isPresent()) {
+                    if (foundPerson.isPresent()) {
                         personRepository.deleteById(personId);
                     } else {
                         IO.println("Ingen person med ID " + personId + " hittades.");
@@ -99,10 +99,10 @@ public class Main implements CommandLineRunner {
                     int personId = Integer.parseInt(IO.readln(
                             "Ange ID för personen du vill lägga till en uppgift på: "));
                     String taskTitle = IO.readln("Ange uppgiftens titel: ");
-                    Optional<Person> result = personRepository.findById(personId);
+                    Optional<Person> foundPerson = personRepository.findById(personId);
 
-                    if (result.isPresent()) {
-                        Person person = result.get();
+                    if (foundPerson.isPresent()) {
+                        Person person = foundPerson.get();
                         person.addTask(new Task(taskTitle));
                         personRepository.save(person);
                     } else {

@@ -96,7 +96,7 @@ public class Main implements CommandLineRunner {
         if (foundPerson.isPresent()) {
             Person person = foundPerson.get();
             printPersonWithTasks(person);
-            String confirmDelete = IO.readln("\nVill du ta bort den här personen ? Skriv Y för att bekräfta: ");
+            String confirmDelete = IO.readln("\nVill du ta bort den här personen? Skriv Y för att bekräfta: ");
 
             if (confirmDelete.equalsIgnoreCase("Y")) {
                 personRepository.delete(person); //behöver ej deleteById eftersom jag redan har person-objekt

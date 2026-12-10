@@ -38,9 +38,6 @@ public class Task {
 
     @Override
     public String toString() {
-        return "Task{" +
-                "taskId=" + taskId +
-                ", title='" + title + '\'' +
-                '}';
+        return "  - [ID: " + taskId + "] " + title;
     }
 }

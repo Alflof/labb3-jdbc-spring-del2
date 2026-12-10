@@ -64,12 +64,7 @@ public class Person {
 
     @Override
     public String toString() {
-        return "Person{" +
-                "id=" + personId +
-                ", first_name='" + firstName + '\'' +
-                ", last_name='" + lastName + '\'' +
-                ", dob=" + dob +
-                ", income=" + income +
-                '}';
+        return "ID: " + personId + " | " + firstName + " " + lastName
+                + " | Födelsedatum: " + dob + " | Lön: " + income + " kr";
     }
 }

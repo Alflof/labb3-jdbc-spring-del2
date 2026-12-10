@@ -22,7 +22,7 @@ public class Main implements CommandLineRunner {
         this.personRepository = personRepository;
     }
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
         SpringApplication.run(Main.class, args);
     }
 
@@ -35,14 +35,17 @@ public class Main implements CommandLineRunner {
         IO.println("Hej!");
         while (true) {
             String choice =
-                    IO.readln("\nMeny:\n"
-                            + "1. Lägg till person\n"
-                            + "2. Visa alla sparade personer\n"
-                            + "3. Sök person\n"
-                            + "4. Radera person\n"
-                            + "5. Lägg till uppgift\n"
-                            + "6. Avsluta\n\n"
-                            + "Skriv en siffra och tryck Enter: ");
+                    IO.readln("""
+                            
+                            Meny:
+                            1. Lägg till person
+                            2. Visa alla sparade personer
+                            3. Sök person
+                            4. Radera person
+                            5. Lägg till uppgift
+                            6. Avsluta
+                            
+                            Skriv en siffra och tryck Enter:\s""");
 
             switch (choice) {
                 case "1" -> {

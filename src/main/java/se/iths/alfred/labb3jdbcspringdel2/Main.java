@@ -14,7 +14,7 @@ import java.util.Optional;
 @SpringBootApplication
 public class Main implements CommandLineRunner {
 
-    //spring kommer att injecta en instans av userRepository
+    //spring kommer att injecta en instans av personRepository
     private final PersonRepository personRepository;
 
     //spring anropar denna konstruktor själv
@@ -27,7 +27,7 @@ public class Main implements CommandLineRunner {
     }
 
     @Override
-    public void run(String... args) throws Exception {
+    public void run(String... args) {
         runMenu();
     }
 
@@ -59,14 +59,19 @@ public class Main implements CommandLineRunner {
                 case "2" -> {
                     IO.println("\n2. Visa alla sparade personer:");
                     List<Person> persons = personRepository.findAll();
-                    for (Person person : persons) {
-                        IO.println(person);
+
+                    if (!persons.isEmpty()) {
+                        for (Person person : persons) {
+                            IO.println(person);
+                        }
+                    } else {
+                        IO.println("Det finns inga sparade personer.");
                     }
                 }
                 case "3" -> {
                     IO.println("\n3. Sök person");
                     int personId = Integer.parseInt(IO.readln("Ange ID för personen du vill söka efter: "));
-                    Optional<Person> foundPerson = personRepository.findById(personId);
+                    Optional<Person> foundPerson = personRepository.findByIdWithTasks(personId);
 
                     if (foundPerson.isPresent()) {
                         Person person = foundPerson.get();
@@ -85,10 +90,12 @@ public class Main implements CommandLineRunner {
                 case "4" -> {
                     IO.println("\n4. Radera person:");
                     int personId = Integer.parseInt(IO.readln("Ange ID för personen du vill ta bort: "));
-                    Optional<Person> foundPerson = personRepository.findById(personId);
+                    Optional<Person> foundPerson = personRepository.findByIdWithTasks(personId);
 
                     if (foundPerson.isPresent()) {
-                        personRepository.deleteById(personId);
+                        Person person = foundPerson.get();
+                        personRepository.delete(person); //behöver ej deleteById eftersom jag redan har person-objekt
+                        IO.println(person.getFirstName() + " " + person.getLastName() + " har tagits bort.");
                     } else {
                         IO.println("Ingen person med ID " + personId + " hittades.");
                     }
@@ -98,13 +105,15 @@ public class Main implements CommandLineRunner {
                     IO.println("\n5. Lägg till uppgift:");
                     int personId = Integer.parseInt(IO.readln(
                             "Ange ID för personen du vill lägga till en uppgift på: "));
-                    String taskTitle = IO.readln("Ange uppgiftens titel: ");
-                    Optional<Person> foundPerson = personRepository.findById(personId);
+                    Optional<Person> foundPerson = personRepository.findByIdWithTasks(personId);
 
                     if (foundPerson.isPresent()) {
                         Person person = foundPerson.get();
+                        String taskTitle = IO.readln("Ange uppgiftens titel: ");
                         person.addTask(new Task(taskTitle));
                         personRepository.save(person);
+                        IO.println("Uppgiften " + taskTitle + " har lagts till på "
+                                + person.getFirstName() + " " + person.getLastName());
                     } else {
                         IO.println("Ingen person med ID " + personId + " hittades.");
                     }
